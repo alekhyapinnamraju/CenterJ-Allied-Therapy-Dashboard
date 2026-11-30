@@ -1,0 +1,34 @@
+table Fact_AwarenessSource
+	lineageTag: 7fb6eb85-c743-4e69-2f61-b40393e796bb
+
+	column Source
+		dataType: string
+		lineageTag: 848e309e-3d8a-3a78-684c-db9f3eed2a4b
+		summarizeBy: none
+		sourceColumn: Source
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mentions
+		dataType: int64
+		formatString: 0
+		lineageTag: dc5c0c10-b33a-06d2-77a4-d1bfd3d1567d
+		summarizeBy: sum
+		sourceColumn: Mentions
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_AwarenessSource = m
+		mode: import
+		source =
+				#table(
+						type table [#"Source" = text, #"Mentions" = Int64.Type],
+						{
+						{"In-centre display", 12},
+						{"Doctor", 11},
+						{"Staff", 2}
+						}
+				)
+
+	annotation PBI_ResultType = Table
+

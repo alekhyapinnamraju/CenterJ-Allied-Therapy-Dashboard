@@ -1,0 +1,158 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "dab7205bf69b5d8b1525",
+  "position": {
+    "x": 1022.370066206833,
+    "y": 77.480910747652771,
+    "z": 3000,
+    "height": 300.47475143601929,
+    "width": 234.33251055387669,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_ZoneFootfall"
+                    }
+                  },
+                  "Property": "DayType"
+                }
+              },
+              "queryRef": "Fact_ZoneFootfall.DayType",
+              "nativeQueryRef": "DayType",
+              "active": true
+            }
+          ]
+        },
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Zone"
+                    }
+                  },
+                  "Property": "Zone"
+                }
+              },
+              "queryRef": "Dim_Zone.Zone",
+              "nativeQueryRef": "Zone",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Zone Clients"
+                }
+              },
+              "queryRef": "_Measures.Zone Clients",
+              "nativeQueryRef": "Zone Clients"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Footfall heat map: unique clients by zone and day'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "subTotals": [
+        {
+          "properties": {
+            "columnSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "3f3849fc282a4aaccb96",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Fact_ZoneFootfall"
+              }
+            },
+            "Property": "DayType"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "e00612b29cc53c29c3ca",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim_Zone"
+              }
+            },
+            "Property": "Zone"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "e934cc349a52be28be8c",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Zone Clients"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

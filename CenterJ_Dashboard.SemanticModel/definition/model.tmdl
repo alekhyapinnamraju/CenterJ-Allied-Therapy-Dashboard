@@ -1,0 +1,35 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Fact_SurveyFunnel","Fact_BillingConversion","Fact_TherapyUsers","Fact_Bookings","Fact_BriefingChange","Fact_TherapySelections","Fact_AwarenessSource","Dim_AgeBand","Fact_TherapyAwarenessByAge","Fact_Barriers","Dim_Zone","Fact_ZoneFootfall","Dim_Therapy","Dim_Segment","_Measures","Fact_DemandStage","Fact_CaptureScenario","Dim_Recommendation"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Fact_SurveyFunnel
+ref table Fact_BillingConversion
+ref table Fact_TherapyUsers
+ref table Fact_Bookings
+ref table Fact_BriefingChange
+ref table Fact_TherapySelections
+ref table Fact_AwarenessSource
+ref table Dim_AgeBand
+ref table Fact_TherapyAwarenessByAge
+ref table Fact_Barriers
+ref table Dim_Zone
+ref table Fact_ZoneFootfall
+ref table Dim_Therapy
+ref table Dim_Segment
+ref table _Measures
+ref table Fact_DemandStage
+ref table Fact_CaptureScenario
+ref table Dim_Recommendation
+
+ref cultureInfo en-US
+

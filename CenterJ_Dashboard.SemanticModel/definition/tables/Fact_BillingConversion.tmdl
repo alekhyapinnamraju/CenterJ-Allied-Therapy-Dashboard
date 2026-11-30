@@ -1,0 +1,42 @@
+table Fact_BillingConversion
+	lineageTag: d796902b-ed65-99e4-241c-0fb737e6369a
+
+	column Flow
+		dataType: string
+		lineageTag: 28144297-84d9-3080-cf0d-bf30b6bb75c8
+		summarizeBy: none
+		sourceColumn: Flow
+
+		annotation SummarizationSetBy = Automatic
+
+	column FromCount
+		dataType: int64
+		formatString: 0
+		lineageTag: 541a6b0e-7dd0-2e3a-72b9-75d29f36857c
+		summarizeBy: sum
+		sourceColumn: FromCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column Converted
+		dataType: int64
+		formatString: 0
+		lineageTag: 2686d3fd-d434-aaeb-ef51-2a22e695f1b2
+		summarizeBy: sum
+		sourceColumn: Converted
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_BillingConversion = m
+		mode: import
+		source =
+				#table(
+						type table [#"Flow" = text, #"FromCount" = Int64.Type, #"Converted" = Int64.Type],
+						{
+						{"OPD to hydration", 529, 33},
+						{"Health-check package to allied therapy", 4181, 18}
+						}
+				)
+
+	annotation PBI_ResultType = Table
+

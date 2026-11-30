@@ -1,0 +1,132 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "name": "142fd8393f9a7eab8490",
+  "position": {
+    "x": 24,
+    "y": 462,
+    "z": 5000,
+    "height": 244,
+    "width": 816,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Staff mentions"
+                }
+              },
+              "queryRef": "_Measures.Staff mentions",
+              "nativeQueryRef": "Staff mentions",
+              "displayName": "Staff mentions (of 25)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Interest Uplift %"
+                }
+              },
+              "queryRef": "_Measures.Interest Uplift %",
+              "nativeQueryRef": "Interest Uplift %",
+              "displayName": "Interest after one briefing"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Selections uplift %"
+                }
+              },
+              "queryRef": "_Measures.Selections uplift %",
+              "nativeQueryRef": "Selections uplift %",
+              "displayName": "Therapy selections"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Enquiry rate after briefing"
+                }
+              },
+              "queryRef": "_Measures.Enquiry rate after briefing",
+              "nativeQueryRef": "Enquiry rate after briefing",
+              "displayName": "Interested who enquired"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "32D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "label": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

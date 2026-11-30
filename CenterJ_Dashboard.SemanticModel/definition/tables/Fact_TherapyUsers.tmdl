@@ -1,0 +1,33 @@
+table Fact_TherapyUsers
+	lineageTag: 84258f8d-07e4-f373-770f-64561bafa270
+
+	column UserType
+		dataType: string
+		lineageTag: 6ebac5a9-3816-5b77-fd0a-917634811871
+		summarizeBy: none
+		sourceColumn: UserType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Users
+		dataType: int64
+		formatString: 0
+		lineageTag: c09ca9c2-ac72-0c5d-0e2c-be3a2c0c08cb
+		summarizeBy: sum
+		sourceColumn: Users
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_TherapyUsers = m
+		mode: import
+		source =
+				#table(
+						type table [#"UserType" = text, #"Users" = Int64.Type],
+						{
+						{"Walk-in", 40},
+						{"Package match", 18}
+						}
+				)
+
+	annotation PBI_ResultType = Table
+

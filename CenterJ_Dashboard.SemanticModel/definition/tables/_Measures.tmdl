@@ -1,0 +1,262 @@
+table _Measures
+	lineageTag: 67727fa0-2c50-66ec-0df0-26d650a180cb
+
+	measure 'Survey Respondents' = 100
+		formatString: 0
+		lineageTag: b2e071a5-748a-e0b0-f57a-0d5598ae8d42
+
+	measure 'OPD Clients' = CALCULATE ( SUM ( Fact_BillingConversion[FromCount] ), Fact_BillingConversion[Flow] = "OPD to hydration" )
+		formatString: #,0
+		lineageTag: 2ec1c1f3-b8fd-a96b-3e2a-9f2750807d91
+
+	measure 'Hydration Converts' = CALCULATE ( SUM ( Fact_BillingConversion[Converted] ), Fact_BillingConversion[Flow] = "OPD to hydration" )
+		formatString: #,0
+		lineageTag: bf6b3c3f-4c60-c784-567a-3a248225dce9
+
+	measure 'OPD to Hydration %' = DIVIDE ( [Hydration Converts], [OPD Clients] )
+		formatString: 0.00%
+		lineageTag: 63c8b5b9-15df-8644-a13f-45a612eb8645
+
+	measure 'Package Clients' = CALCULATE ( SUM ( Fact_BillingConversion[FromCount] ), Fact_BillingConversion[Flow] = "Health-check package to allied therapy" )
+		formatString: #,0
+		lineageTag: a0589dfe-4f29-2013-b5be-597109867005
+
+	measure 'Package Converts' = CALCULATE ( SUM ( Fact_BillingConversion[Converted] ), Fact_BillingConversion[Flow] = "Health-check package to allied therapy" )
+		formatString: #,0
+		lineageTag: 3cc97aab-b6f7-041a-a8a3-341bced0321b
+
+	measure 'Package to Therapy %' = DIVIDE ( [Package Converts], [Package Clients] )
+		formatString: 0.00%
+		lineageTag: 43e2bba8-b161-77fa-6e4d-063d33c3ceff
+
+	measure 'Billing Conversion %' = DIVIDE ( SUM ( Fact_BillingConversion[Converted] ), SUM ( Fact_BillingConversion[FromCount] ) )
+		formatString: 0.00%
+		lineageTag: 063b8792-28d6-3207-3f5d-afb984563f42
+
+	measure 'Therapy Users' = SUM ( Fact_TherapyUsers[Users] )
+		formatString: 0
+		lineageTag: b290c52d-06bb-f802-1b78-8278dac65b21
+
+	measure 'Bookings Before' = CALCULATE ( SUM ( Fact_Bookings[MonthlyBookings] ), Fact_Bookings[PeriodType] = "Before" )
+		formatString: 0
+		lineageTag: 6b048c97-c24f-14a5-3320-df7e8971e77b
+
+	measure 'Bookings After' = CALCULATE ( SUM ( Fact_Bookings[MonthlyBookings] ), Fact_Bookings[PeriodType] = "After" )
+		formatString: 0
+		lineageTag: 46cb8725-a70b-9b23-46eb-8c799b103bea
+
+	measure 'Bookings % Change' = DIVIDE ( [Bookings After] - [Bookings Before], [Bookings Before] )
+		formatString: +0%
+		lineageTag: 4da6482c-5a10-d897-64b3-6a7ddafa64d0
+
+	measure 'Funnel Clients' = SUM ( Fact_SurveyFunnel[Clients] )
+		formatString: 0
+		lineageTag: 72a8ae9b-2d38-a6f1-deff-28aac5bdfbcf
+
+	measure 'Stage Conversion %' = DIVIDE ( SUM ( Fact_SurveyFunnel[Clients] ), SUM ( Fact_SurveyFunnel[Denominator] ) )
+		formatString: 0.0%
+		lineageTag: 13daf556-4682-970a-dd93-5fdb5c6f1fd0
+
+	measure 'Stage Drop-off' = VAR cur = SELECTEDVALUE ( Fact_SurveyFunnel[StageOrder] ) VAR prev = CALCULATE ( SUM ( Fact_SurveyFunnel[Clients] ), ALL ( Fact_SurveyFunnel ), Fact_SurveyFunnel[StageOrder] = cur - 1 ) RETURN IF ( cur > 1 && cur <> 4, prev - [Funnel Clients] )
+		formatString: 0
+		lineageTag: 69ce17fe-c347-76d2-8016-70ceb3c5a7eb
+
+	measure 'Aware of a Therapy' = CALCULATE ( [Funnel Clients], Fact_SurveyFunnel[StageOrder] = 2 )
+		formatString: 0
+		lineageTag: 797ef204-eb82-44a1-7ab5-208faaf4b6e2
+
+	measure 'Know Center J Offers' = CALCULATE ( [Funnel Clients], Fact_SurveyFunnel[StageOrder] = 3 )
+		formatString: 0
+		lineageTag: 37ce7a2f-1a6f-d8c7-06f6-29321893883b
+
+	measure Enquiries = CALCULATE ( [Funnel Clients], Fact_SurveyFunnel[StageOrder] = 5 )
+		formatString: 0
+		lineageTag: 9291ffff-7f45-1d19-f872-3784ed6cc88d
+
+	measure 'Interested Before' = SUMX ( Fact_BriefingChange, Fact_BriefingChange[Respondents] * Fact_BriefingChange[InterestedBefore] )
+		formatString: 0
+		lineageTag: 1281ba8c-1092-8e59-0811-880fe6ec8ad8
+
+	measure 'Interested After' = SUMX ( Fact_BriefingChange, Fact_BriefingChange[Respondents] * Fact_BriefingChange[InterestedAfter] )
+		formatString: 0
+		lineageTag: 6af53875-be11-92ec-329e-154291f18e80
+
+	measure 'Interest Uplift %' = DIVIDE ( [Interested After] - [Interested Before], [Interested Before] )
+		formatString: +0%
+		lineageTag: f7986045-94f5-9382-281d-2ccaafb39f7c
+
+	measure 'Newly Interested' = CALCULATE ( SUM ( Fact_BriefingChange[Respondents] ), Fact_BriefingChange[Group] = "Newly interested" )
+		formatString: 0
+		lineageTag: 5eeda79b-5981-734b-6f91-7c2edbf97cd2
+
+	measure 'Lost Interest' = CALCULATE ( SUM ( Fact_BriefingChange[Respondents] ), Fact_BriefingChange[Group] = "Lost interest" )
+		formatString: 0
+		lineageTag: fb7f943c-ad66-bb14-e9e2-d7db2ee96852
+
+	measure 'McNemar Exact p' = VAR b = [Newly Interested] VAR c = [Lost Interest] VAR n = b + c VAR k = MIN ( b, c ) VAR tail = SUMX ( GENERATESERIES ( 0, k ), COMBIN ( n, [Value] ) * POWER ( 0.5, n ) ) RETURN MIN ( 1, 2 * tail )
+		formatString: 0.0000
+		lineageTag: 7dc11939-e402-d464-a27f-34ab52bfe396
+
+	measure 'Respondents in Group' = SUM ( Fact_BriefingChange[Respondents] )
+		formatString: 0
+		lineageTag: 55040930-3370-b89d-f2cd-e195180840a9
+
+	measure 'Selections Before' = CALCULATE ( SUM ( Fact_TherapySelections[Selections] ), Fact_TherapySelections[Phase] = "Before" )
+		formatString: 0
+		lineageTag: f40314e1-2815-95a4-ed22-1181a841f477
+
+	measure 'Selections After' = CALCULATE ( SUM ( Fact_TherapySelections[Selections] ), Fact_TherapySelections[Phase] = "After" )
+		formatString: 0
+		lineageTag: 59e2a55b-d1f0-78d0-3516-2910c5ff3762
+
+	measure 'Selections Change' = [Selections After] - [Selections Before]
+		formatString: +0;-0;0
+		lineageTag: d2c534e6-d0c1-f2c4-91b9-8515e808896e
+
+	measure 'Source Mentions' = SUM ( Fact_AwarenessSource[Mentions] )
+		formatString: 0
+		lineageTag: 9a8de018-39fd-7523-26ae-a9d6b44e2265
+
+	measure 'Therapy Aware %' = DIVIDE ( SUM ( Fact_TherapyAwarenessByAge[AwareCountDerived] ), SUM ( Fact_TherapyAwarenessByAge[BandRespondents] ) )
+		formatString: 0%
+		lineageTag: dea76eb4-dcfa-6802-8984-d0245b7bcae8
+
+	measure 'Centre-aware Share by Band' = DIVIDE ( SUM ( Dim_AgeBand[CentreAware] ), SUM ( Dim_AgeBand[Respondents] ) )
+		formatString: 0.0%
+		lineageTag: 3488b275-ceca-85aa-4527-5efe99c6e64f
+
+	measure 'Barrier %' = DIVIDE ( SUM ( Fact_Barriers[Respondents] ), SUM ( Fact_Barriers[Base] ) )
+		formatString: 0%
+		lineageTag: 5043371a-0396-5cf8-13cd-0997f7a796b5
+
+	measure 'Zone Clients' = SUM ( Fact_ZoneFootfall[UniqueClients] )
+		formatString: 0
+		lineageTag: 124790bb-ea34-ae16-5d06-1bdac7fd6260
+
+	measure 'Zone Share of Day' = DIVIDE ( [Zone Clients], CALCULATE ( [Zone Clients], REMOVEFILTERS ( Dim_Zone ), REMOVEFILTERS ( Fact_ZoneFootfall[Zone] ) ) )
+		formatString: 0.0%
+		lineageTag: 83d7e0f5-71c2-ffff-a67e-ad963c535f5e
+
+	measure 'Weekday Clients' = CALCULATE ( [Zone Clients], KEEPFILTERS ( Fact_ZoneFootfall[DayType] = "Weekday" ) )
+		formatString: 0
+		lineageTag: 66e2da54-1629-4b79-3666-449c0edef768
+
+	measure 'Saturday Clients' = CALCULATE ( [Zone Clients], KEEPFILTERS ( Fact_ZoneFootfall[DayType] = "Saturday" ) )
+		formatString: 0
+		lineageTag: 2c55158a-4ac5-4984-3ee7-f8fa0dee464b
+
+	measure 'Weekday Share' = DIVIDE ( [Weekday Clients], CALCULATE ( [Weekday Clients], REMOVEFILTERS ( Dim_Zone ), REMOVEFILTERS ( Fact_ZoneFootfall[Zone] ) ) )
+		formatString: 0.0%
+		lineageTag: 3babc085-0ec3-9051-9557-79b2cc6a5f5e
+
+	measure 'Saturday Share' = DIVIDE ( [Saturday Clients], CALCULATE ( [Saturday Clients], REMOVEFILTERS ( Dim_Zone ), REMOVEFILTERS ( Fact_ZoneFootfall[Zone] ) ) )
+		formatString: 0.0%
+		lineageTag: baadb75a-d265-0feb-25db-127c66bf1434
+
+	measure 'Allied Touchpoints' = SUM ( Dim_Zone[AlliedPromoTouchpoints] )
+		formatString: 0
+		lineageTag: 415201e5-b594-8896-d199-7a5f9d0e28c3
+
+	measure 'Organic demand (est.)' = ROUND ( DIVIDE ( [Interested Before], [Survey Respondents] ) * [Package Clients], 0 )
+		formatString: #,0
+		lineageTag: 38d6db97-01fb-b88e-9062-933418c9f3f4
+
+	measure 'Demand after briefing (est.)' = ROUND ( DIVIDE ( [Interested After], [Survey Respondents] ) * [Package Clients], 0 )
+		formatString: #,0
+		lineageTag: fe00a22b-0ef0-58d1-f57c-e9cfd2ffcce7
+
+	measure Converted = [Package Converts]
+		formatString: #,0
+		lineageTag: 03e09045-3120-8713-8239-ec90b0939d9d
+
+	measure 'Untapped demand (est.)' = [Demand after briefing (est.)] - [Converted]
+		formatString: #,0
+		lineageTag: fd910c27-049b-7910-286c-57d1ddc75f62
+
+	measure 'Lost organic demand (est.)' = [Organic demand (est.)] - [Converted]
+		formatString: #,0
+		lineageTag: 8c0e2532-b0b9-a12a-749d-13714b385a55
+
+	measure 'Capture rate' = DIVIDE ( [Converted], [Demand after briefing (est.)] )
+		formatString: 0.0%
+		lineageTag: eb899b08-fc45-1d2b-1ebb-ed41e229a8d1
+
+	measure 'Estimated clients' = SUMX ( Fact_DemandStage, IF ( Fact_DemandStage[StageOrder] = 5, [Package Converts], ROUND ( Fact_DemandStage[SurveyRate] * [Package Clients], 0 ) ) )
+		formatString: #,0
+		lineageTag: bfd6ace5-a78b-de1b-73e7-8f7361b4639e
+
+	measure 'Scenario conversions' = SUM ( Fact_CaptureScenario[Conversions] )
+		formatString: #,0
+		lineageTag: d3544561-e86e-1929-9c1a-7d4280ad3688
+
+	measure 'Est. interested clients' = ROUND ( DIVIDE ( [Selections After], [Survey Respondents] ) * [Package Clients], 0 )
+		formatString: #,0
+		lineageTag: 4afe2f6a-a941-7e9f-a388-3be7edec1b0b
+
+	measure 'Know Center J offers it' = SUM ( Dim_AgeBand[CentreAware] )
+		formatString: 0
+		lineageTag: 9fcd4a93-658c-c7be-29f5-17b97126d705
+
+	measure 'Do not know' = SUM ( Dim_AgeBand[Respondents] ) - SUM ( Dim_AgeBand[CentreAware] )
+		formatString: 0
+		lineageTag: 902e642e-e058-90c8-5025-646431947720
+
+	measure 'Barrier share' = IF ( SELECTEDVALUE ( Fact_Barriers[Type] ) = "Barrier", [Barrier %] )
+		formatString: 0%
+		lineageTag: e69d71ac-60d3-c6a1-2846-5389b34e7c7a
+
+	measure 'Interested after briefing (est.)' = FORMAT ( [Demand after briefing (est.)], "#,0" )
+		lineageTag: 3b1f6a52-8f0e-4c55-9a7e-2d4c1b9e7a10
+
+	measure 'Staff mentions' = CALCULATE ( SUM ( Fact_AwarenessSource[Mentions] ), Fact_AwarenessSource[Source] = "Staff" )
+		formatString: 0
+		lineageTag: 48c900f1-7a23-81f3-0475-79962c7d383f
+
+	measure 'Selections uplift %' = DIVIDE ( [Selections After] - [Selections Before], [Selections Before] )
+		formatString: +0%
+		lineageTag: 621b0b88-5615-ad53-3dbc-93e5c1b44165
+
+	measure 'Enquiry rate after briefing' = DIVIDE ( [Enquiries], [Interested After] )
+		formatString: 0%
+		lineageTag: 9321f9fb-9fe9-9e52-9fb1-c48e0092e0a1
+
+	measure 'Footfall without allied promo %' = DIVIDE ( CALCULATE ( [Weekday Clients], Dim_Zone[AlliedPromoTouchpoints] = 0 ), CALCULATE ( [Weekday Clients], REMOVEFILTERS ( Dim_Zone ) ) )
+		formatString: 0%
+		lineageTag: 31150484-9f51-711c-d3b1-b658248923b8
+
+	measure 'Saturday vs weekday footfall' = DIVIDE ( CALCULATE ( [Saturday Clients], REMOVEFILTERS ( Dim_Zone ) ), CALCULATE ( [Weekday Clients], REMOVEFILTERS ( Dim_Zone ) ) ) - 1
+		formatString: +0%
+		lineageTag: 6176cb8d-83e2-725f-15e6-3c547cfdd319
+
+	measure 'Brochure rack zone share' = DIVIDE ( CALCULATE ( [Weekday Clients], Dim_Zone[Zone] = "W4" ), CALCULATE ( [Weekday Clients], REMOVEFILTERS ( Dim_Zone ) ) )
+		formatString: 0.0%
+		lineageTag: 66e7decc-0868-ba4f-9ef2-4e2cd72631fd
+
+	measure 'Target conversions' = CALCULATE ( SUM ( Fact_CaptureScenario[Conversions] ), Fact_CaptureScenario[Scenario] = "1.00%" )
+		formatString: 0
+		lineageTag: cdfad9bd-5aac-89ff-7c7e-092aa5e0d9e0
+
+	measure 'Additional conversions' = [Target conversions] - [Converted]
+		formatString: +0
+		lineageTag: 75acec08-415c-1456-6095-82fca1d2f2aa
+
+	measure Recommendations = COUNTROWS ( Dim_Recommendation )
+		formatString: 0
+		lineageTag: 727b24f5-9375-d937-7fbe-b1bc4d231d7b
+
+	column Dummy
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 968ac0b8-3e69-cc61-40a0-543507d75e66
+		summarizeBy: none
+		sourceColumn: Dummy
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source = #table(type table [Dummy = Int64.Type], {{0}})
+
+	annotation PBI_ResultType = Table
+

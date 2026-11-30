@@ -1,0 +1,177 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "name": "137700e32577816bf040",
+  "position": {
+    "x": 24,
+    "y": 84,
+    "z": 1000,
+    "height": 100,
+    "width": 1232,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Aware of a Therapy"
+                }
+              },
+              "queryRef": "_Measures.Aware of a Therapy",
+              "nativeQueryRef": "Aware of a Therapy",
+              "displayName": "Aware of a therapy"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Know Center J Offers"
+                }
+              },
+              "queryRef": "_Measures.Know Center J Offers",
+              "nativeQueryRef": "Know Center J Offers",
+              "displayName": "Know Center J offers it"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Interested Before"
+                }
+              },
+              "queryRef": "_Measures.Interested Before",
+              "nativeQueryRef": "Interested Before",
+              "displayName": "Interested before"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Interested After"
+                }
+              },
+              "queryRef": "_Measures.Interested After",
+              "nativeQueryRef": "Interested After",
+              "displayName": "Interested after"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Newly Interested"
+                }
+              },
+              "queryRef": "_Measures.Newly Interested",
+              "nativeQueryRef": "Newly Interested",
+              "displayName": "Newly interested"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Lost Interest"
+                }
+              },
+              "queryRef": "_Measures.Lost Interest",
+              "nativeQueryRef": "Lost Interest",
+              "displayName": "Lost interest"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "McNemar Exact p"
+                }
+              },
+              "queryRef": "_Measures.McNemar Exact p",
+              "nativeQueryRef": "McNemar Exact p",
+              "displayName": "McNemar p-value"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "24D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "label": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

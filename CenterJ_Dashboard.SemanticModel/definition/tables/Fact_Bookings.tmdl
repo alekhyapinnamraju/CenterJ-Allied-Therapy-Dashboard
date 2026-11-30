@@ -1,0 +1,52 @@
+table Fact_Bookings
+	lineageTag: c349b7fa-4993-11d1-9c4c-61a4e6ec0046
+
+	column PeriodOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 254c44da-7e3f-c475-78ee-7368e1c21977
+		summarizeBy: none
+		sourceColumn: PeriodOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column Period
+		dataType: string
+		lineageTag: 11e4a9d1-9e70-1616-5bcf-f96e6f9aaa7f
+		summarizeBy: none
+		sourceColumn: Period
+		sortByColumn: PeriodOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column PeriodType
+		dataType: string
+		lineageTag: 302718b4-353b-c79f-ba9f-94e1ab07fedc
+		summarizeBy: none
+		sourceColumn: PeriodType
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthlyBookings
+		dataType: int64
+		formatString: 0
+		lineageTag: 6ef16d7a-32d2-e457-3608-2ff1f3bb0634
+		summarizeBy: sum
+		sourceColumn: MonthlyBookings
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_Bookings = m
+		mode: import
+		source =
+				#table(
+						type table [#"PeriodOrder" = Int64.Type, #"Period" = text, #"PeriodType" = text, #"MonthlyBookings" = Int64.Type],
+						{
+						{1, "Average month before intervention", "Before", 7},
+						{2, "October 2026 (after)", "After", 27}
+						}
+				)
+
+	annotation PBI_ResultType = Table
+

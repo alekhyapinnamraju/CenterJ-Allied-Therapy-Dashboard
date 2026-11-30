@@ -1,0 +1,57 @@
+table Fact_TherapySelections
+	lineageTag: 331418ef-9976-e265-78e0-2ed41cf3b6e6
+
+	column Therapy
+		dataType: string
+		lineageTag: 4f9a463d-316d-052b-6ff8-1531240f665f
+		summarizeBy: none
+		sourceColumn: Therapy
+
+		annotation SummarizationSetBy = Automatic
+
+	column Phase
+		dataType: string
+		lineageTag: c3343430-651b-007f-18b3-360cea7d283b
+		summarizeBy: none
+		sourceColumn: Phase
+
+		annotation SummarizationSetBy = Automatic
+
+	column Selections
+		dataType: int64
+		formatString: 0
+		lineageTag: 2692f9a3-f1a4-6845-f436-84137bf3a56f
+		summarizeBy: sum
+		sourceColumn: Selections
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_TherapySelections = m
+		mode: import
+		source =
+				#table(
+						type table [#"Therapy" = text, #"Phase" = text, #"Selections" = Int64.Type],
+						{
+						{"Physiotherapy", "Before", 7},
+						{"Acupuncture", "Before", 3},
+						{"Psychological", "Before", 3},
+						{"Yoga & chakra", "Before", 3},
+						{"Homoeopathy", "Before", 3},
+						{"Art therapy", "Before", 0},
+						{"Bowen", "Before", 0},
+						{"Dance movement", "Before", 0},
+						{"Bach flower", "Before", 0},
+						{"Physiotherapy", "After", 8},
+						{"Acupuncture", "After", 6},
+						{"Psychological", "After", 5},
+						{"Yoga & chakra", "After", 3},
+						{"Homoeopathy", "After", 3},
+						{"Art therapy", "After", 5},
+						{"Bowen", "After", 4},
+						{"Dance movement", "After", 1},
+						{"Bach flower", "After", 1}
+						}
+				)
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,56 @@
+table Dim_AgeBand
+	lineageTag: df8689cb-ca0f-6d1e-741c-8394111bf317
+
+	column AgeBand
+		dataType: string
+		lineageTag: 979321a3-07a1-fbab-8ae4-f2d02e41076c
+		summarizeBy: none
+		sourceColumn: AgeBand
+		sortByColumn: SortOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column SortOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3d38d191-fddf-ef65-2cc0-0e366fbe3eb7
+		summarizeBy: none
+		sourceColumn: SortOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column Respondents
+		dataType: int64
+		formatString: 0
+		lineageTag: d534c505-139d-3d17-70da-c632a76ba309
+		summarizeBy: sum
+		sourceColumn: Respondents
+
+		annotation SummarizationSetBy = Automatic
+
+	column CentreAware
+		dataType: int64
+		formatString: 0
+		lineageTag: bdb0d157-f4fa-f288-be9f-7ee01b9814e5
+		summarizeBy: sum
+		sourceColumn: CentreAware
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_AgeBand = m
+		mode: import
+		source =
+				#table(
+						type table [#"AgeBand" = text, #"SortOrder" = Int64.Type, #"Respondents" = Int64.Type, #"CentreAware" = Int64.Type],
+						{
+						{"18–30", 1, 29, 8},
+						{"31–40", 2, 27, 5},
+						{"41–50", 3, 22, 7},
+						{"51–60", 4, 11, 1},
+						{"60+", 5, 11, 2}
+						}
+				)
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,47 @@
+table Fact_DemandStage
+	lineageTag: 61154bd4-f94e-2465-d478-6266f1a7b232
+
+	column StageOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ed0ea98d-8c4d-3f4e-576c-757353271491
+		summarizeBy: none
+		sourceColumn: StageOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column Stage
+		dataType: string
+		lineageTag: 84888f53-2e47-4c88-a3fb-37f8e4ae6615
+		summarizeBy: none
+		sourceColumn: Stage
+		sortByColumn: StageOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column SurveyRate
+		dataType: double
+		formatString: 0.00%
+		lineageTag: a4ab18a6-fef3-a497-7d2f-bee490fb6383
+		summarizeBy: sum
+		sourceColumn: SurveyRate
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_DemandStage = m
+		mode: import
+		source =
+				#table(
+						type table [#"StageOrder" = Int64.Type, #"Stage" = text, #"SurveyRate" = number],
+						{
+						{1, "Package clients", 1.0},
+						{2, "Open on doctor's advice", 0.7},
+						{3, "Interested after briefing", 0.24},
+						{4, "Interested unprompted", 0.17},
+						{5, "Converted (actual)", 0.0}
+						}
+				)
+
+	annotation PBI_ResultType = Table
+

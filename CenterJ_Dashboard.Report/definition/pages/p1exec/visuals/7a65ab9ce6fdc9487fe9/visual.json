@@ -1,0 +1,162 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "name": "7a65ab9ce6fdc9487fe9",
+  "position": {
+    "x": 24,
+    "y": 84,
+    "z": 1000,
+    "height": 110,
+    "width": 1232,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Survey Respondents"
+                }
+              },
+              "queryRef": "_Measures.Survey Respondents",
+              "nativeQueryRef": "Survey Respondents",
+              "displayName": "Survey respondents"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "OPD to Hydration %"
+                }
+              },
+              "queryRef": "_Measures.OPD to Hydration %",
+              "nativeQueryRef": "OPD to Hydration %",
+              "displayName": "OPD → hydration"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Package to Therapy %"
+                }
+              },
+              "queryRef": "_Measures.Package to Therapy %",
+              "nativeQueryRef": "Package to Therapy %",
+              "displayName": "Package → therapy"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Bookings After"
+                }
+              },
+              "queryRef": "_Measures.Bookings After",
+              "nativeQueryRef": "Bookings After",
+              "displayName": "Bookings (Oct 2026)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Bookings % Change"
+                }
+              },
+              "queryRef": "_Measures.Bookings % Change",
+              "nativeQueryRef": "Bookings % Change",
+              "displayName": "Change in monthly bookings"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Interested After"
+                }
+              },
+              "queryRef": "_Measures.Interested After",
+              "nativeQueryRef": "Interested After",
+              "displayName": "Interested after briefing"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "24D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "label": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

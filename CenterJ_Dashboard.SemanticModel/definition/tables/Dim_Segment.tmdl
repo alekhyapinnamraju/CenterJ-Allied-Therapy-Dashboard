@@ -1,0 +1,89 @@
+table Dim_Segment
+	lineageTag: 519cd403-a993-5933-f369-7684b5c6de9b
+
+	column SegmentOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 597c5bcf-51cc-2769-2dcd-1dd6f5c89646
+		summarizeBy: none
+		sourceColumn: SegmentOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segment
+		dataType: string
+		lineageTag: 12b07e29-6470-7064-ba52-e42445fb0dae
+		summarizeBy: none
+		sourceColumn: Segment
+		sortByColumn: SegmentOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column Lens
+		dataType: string
+		lineageTag: bd594951-e6bd-f68d-f1b6-57b165c2b95a
+		summarizeBy: none
+		sourceColumn: Lens
+
+		annotation SummarizationSetBy = Automatic
+
+	column Clients
+		dataType: int64
+		formatString: 0
+		lineageTag: d8837023-a844-ce44-9a33-ff9be108aab2
+		summarizeBy: sum
+		sourceColumn: Clients
+
+		annotation SummarizationSetBy = Automatic
+
+	column Base
+		dataType: int64
+		formatString: 0
+		lineageTag: 315125a9-beab-3698-7656-1803187075cb
+		summarizeBy: sum
+		sourceColumn: Base
+
+		annotation SummarizationSetBy = Automatic
+
+	column Priority
+		dataType: string
+		lineageTag: 467f58f0-f8ad-3437-73f5-01eee342b8b6
+		summarizeBy: none
+		sourceColumn: Priority
+
+		annotation SummarizationSetBy = Automatic
+
+	column Intervention
+		dataType: string
+		lineageTag: 65883610-d85d-b275-ca3b-775cfbe876e2
+		summarizeBy: none
+		sourceColumn: Intervention
+
+		annotation SummarizationSetBy = Automatic
+
+	column TrackKPI
+		dataType: string
+		lineageTag: 5d4bb059-a126-2f60-3838-a18dffad9b4f
+		summarizeBy: none
+		sourceColumn: TrackKPI
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Segment = m
+		mode: import
+		source =
+				#table(
+						type table [#"SegmentOrder" = Int64.Type, #"Segment" = text, #"Lens" = text, #"Clients" = Int64.Type, #"Base" = Int64.Type, #"Priority" = text, #"Intervention" = text, #"TrackKPI" = text],
+						{
+						{1, "Aware elsewhere, not of Center J", "Awareness", 60, 100, "High", "Service guide at reception and report handover; allied-therapy material in W6 and W3", "Correct service recall at exit"},
+						{2, "Interested but not enquiring", "Action", 20, 24, "High", "Booking steps and price on the guide; consented follow-up at checkout", "Enquiry-to-booking rate"},
+						{3, "Would act on doctor's advice", "Desire", 21, 24, "High", "Physician prompt at health-check review; referral log", "Referral completion rate"},
+						{4, "Became interested after briefing", "Interest", 7, 100, "Medium", "Standard briefing in high-footfall zones and on Saturdays", "Briefed clients who enquire"},
+						{5, "Already interested", "Interest", 17, 100, "Medium", "Therapy slots next to health-check appointments", "Booked within 30 days"},
+						{6, "Unaware of allied therapies", "Awareness", 17, 100, "Low", "Educational display content; accurate web listings", "Awareness of at least one therapy"}
+						}
+				)
+
+	annotation PBI_ResultType = Table
+

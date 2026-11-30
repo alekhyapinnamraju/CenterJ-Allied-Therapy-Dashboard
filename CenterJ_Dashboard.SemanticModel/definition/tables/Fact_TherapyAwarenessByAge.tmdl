@@ -1,0 +1,82 @@
+table Fact_TherapyAwarenessByAge
+	lineageTag: c8d65814-cc78-ee60-4c3a-d776b30c3695
+
+	column Therapy
+		dataType: string
+		lineageTag: db2d10c5-fef3-eefa-2080-e27cb596b780
+		summarizeBy: none
+		sourceColumn: Therapy
+
+		annotation SummarizationSetBy = Automatic
+
+	column AgeBand
+		dataType: string
+		lineageTag: ab26fc78-1476-3880-6e0a-037157ebc31e
+		summarizeBy: none
+		sourceColumn: AgeBand
+
+		annotation SummarizationSetBy = Automatic
+
+	column AwarePctPublished
+		dataType: int64
+		formatString: 0
+		lineageTag: cfca7b2e-2480-6575-e349-61a2b28c2458
+		summarizeBy: sum
+		sourceColumn: AwarePctPublished
+
+		annotation SummarizationSetBy = Automatic
+
+	column AwareCountDerived
+		dataType: int64
+		formatString: 0
+		lineageTag: 64f24dda-51e0-eab4-3b53-8e409f7f8363
+		summarizeBy: sum
+		sourceColumn: AwareCountDerived
+
+		annotation SummarizationSetBy = Automatic
+
+	column BandRespondents
+		dataType: int64
+		formatString: 0
+		lineageTag: 5e654ebd-aa97-8f58-889b-02545df437af
+		summarizeBy: sum
+		sourceColumn: BandRespondents
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_TherapyAwarenessByAge = m
+		mode: import
+		source =
+				#table(
+						type table [#"Therapy" = text, #"AgeBand" = text, #"AwarePctPublished" = Int64.Type, #"AwareCountDerived" = Int64.Type, #"BandRespondents" = Int64.Type],
+						{
+						{"Physiotherapy", "18–30", 55, 16, 29},
+						{"Physiotherapy", "31–40", 81, 22, 27},
+						{"Physiotherapy", "41–50", 64, 14, 22},
+						{"Physiotherapy", "51–60", 55, 6, 11},
+						{"Physiotherapy", "60+", 82, 9, 11},
+						{"Yoga & chakra", "18–30", 62, 18, 29},
+						{"Yoga & chakra", "31–40", 70, 19, 27},
+						{"Yoga & chakra", "41–50", 55, 12, 22},
+						{"Yoga & chakra", "51–60", 64, 7, 11},
+						{"Yoga & chakra", "60+", 82, 9, 11},
+						{"Homoeopathy", "18–30", 52, 15, 29},
+						{"Homoeopathy", "31–40", 56, 15, 27},
+						{"Homoeopathy", "41–50", 45, 10, 22},
+						{"Homoeopathy", "51–60", 55, 6, 11},
+						{"Homoeopathy", "60+", 73, 8, 11},
+						{"Psychological", "18–30", 59, 17, 29},
+						{"Psychological", "31–40", 44, 12, 27},
+						{"Psychological", "41–50", 18, 4, 22},
+						{"Psychological", "51–60", 36, 4, 11},
+						{"Psychological", "60+", 18, 2, 11},
+						{"Acupuncture", "18–30", 28, 8, 29},
+						{"Acupuncture", "31–40", 30, 8, 27},
+						{"Acupuncture", "41–50", 18, 4, 22},
+						{"Acupuncture", "51–60", 45, 5, 11},
+						{"Acupuncture", "60+", 45, 5, 11}
+						}
+				)
+
+	annotation PBI_ResultType = Table
+

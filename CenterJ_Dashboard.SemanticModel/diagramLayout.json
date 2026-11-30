@@ -1,0 +1,256 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1704.6221629171364,
+            "y": 38.059422833827085
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "67727fa0-2c50-66ec-0df0-26d650a180cb",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 150.1188456676542
+          },
+          "nodeIndex": "Dim_AgeBand",
+          "nodeLineageTag": "df8689cb-ca0f-6d1e-741c-8394111bf317",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1988.6221629171364,
+            "y": 52.059422833827085
+          },
+          "nodeIndex": "Dim_Segment",
+          "nodeLineageTag": "519cd403-a993-5933-f369-7684b5c6de9b",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 618.41040181545566,
+            "y": 20.378697769357643
+          },
+          "nodeIndex": "Dim_Therapy",
+          "nodeLineageTag": "40ef21a6-1fc1-92bd-769b-939b8790d1f9",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1470.6221629171364,
+            "y": 38.059422833827085
+          },
+          "nodeIndex": "Dim_Zone",
+          "nodeLineageTag": "5e5b7b9a-d4a2-9830-0698-25a5e3cc3c21",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2272.6221629171364,
+            "y": 124.05942283382709
+          },
+          "nodeIndex": "Fact_AwarenessSource",
+          "nodeLineageTag": "7fb6eb85-c743-4e69-2f61-b40393e796bb",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2556.6221629171364,
+            "y": 100.05942283382709
+          },
+          "nodeIndex": "Fact_Barriers",
+          "nodeLineageTag": "3520acfe-c69e-b78e-1604-3b4b29cbe1c4",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2840.6221629171364,
+            "y": 112.05942283382709
+          },
+          "nodeIndex": "Fact_BillingConversion",
+          "nodeLineageTag": "d796902b-ed65-99e4-241c-0fb737e6369a",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3124.6221629171364,
+            "y": 100.05942283382709
+          },
+          "nodeIndex": "Fact_Bookings",
+          "nodeLineageTag": "c349b7fa-4993-11d1-9c4c-61a4e6ec0046",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3408.6221629171364,
+            "y": 100.05942283382709
+          },
+          "nodeIndex": "Fact_BriefingChange",
+          "nodeLineageTag": "dba8af04-5fff-6571-b496-828f967eb336",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3692.6221629171364,
+            "y": 76.059422833827085
+          },
+          "nodeIndex": "Fact_SurveyFunnel",
+          "nodeLineageTag": "195fd3eb-222c-b460-cfa2-96301ec4a184",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.20225510460887,
+            "y": 61.886687579101988
+          },
+          "nodeIndex": "Fact_TherapyAwarenessByAge",
+          "nodeLineageTag": "c8d65814-cc78-ee60-4c3a-d776b30c3695",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 902.62216291713662,
+            "y": -50
+          },
+          "nodeIndex": "Fact_TherapySelections",
+          "nodeLineageTag": "331418ef-9976-e265-78e0-2ed41cf3b6e6",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3976.6221629171364,
+            "y": 124.05942283382709
+          },
+          "nodeIndex": "Fact_TherapyUsers",
+          "nodeLineageTag": "84258f8d-07e4-f373-770f-64561bafa270",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1186.6221629171364,
+            "y": 50.059422833827085
+          },
+          "nodeIndex": "Fact_ZoneFootfall",
+          "nodeLineageTag": "72899f3f-75d9-0508-3f39-d21071ddce34",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4210.6221629171359,
+            "y": 118.02971141691353
+          },
+          "nodeIndex": "Fact_CaptureScenario",
+          "nodeLineageTag": "2c32c11b-b11e-dc46-995d-c174ff1cc50f",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4494.6221629171359,
+            "y": 118.02971141691353
+          },
+          "nodeIndex": "Fact_DemandStage",
+          "nodeLineageTag": "61154bd4-f94e-2465-d478-6266f1a7b232",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4728.6221629171359,
+            "y": 94.029711416913528
+          },
+          "nodeIndex": "Dim_Recommendation",
+          "nodeLineageTag": "8d12efa2-f2c5-7804-324c-a27f0d73bc6c",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

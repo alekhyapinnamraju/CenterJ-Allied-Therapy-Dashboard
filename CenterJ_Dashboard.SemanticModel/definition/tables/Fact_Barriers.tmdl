@@ -1,0 +1,56 @@
+table Fact_Barriers
+	lineageTag: 3520acfe-c69e-b78e-1604-3b4b29cbe1c4
+
+	column Indicator
+		dataType: string
+		lineageTag: 2ed10885-81ff-c495-78ce-b166515c08cf
+		summarizeBy: none
+		sourceColumn: Indicator
+
+		annotation SummarizationSetBy = Automatic
+
+	column Respondents
+		dataType: int64
+		formatString: 0
+		lineageTag: fe597ac3-9d43-072a-49ff-33d2e48b6880
+		summarizeBy: sum
+		sourceColumn: Respondents
+
+		annotation SummarizationSetBy = Automatic
+
+	column Base
+		dataType: int64
+		formatString: 0
+		lineageTag: 02838cb0-a190-2e6b-075e-c9f80e32b629
+		summarizeBy: sum
+		sourceColumn: Base
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type
+		dataType: string
+		lineageTag: 02dccd69-10a4-d100-ee01-d8cef62af1f6
+		summarizeBy: none
+		sourceColumn: Type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_Barriers = m
+		mode: import
+		source =
+				#table(
+						type table [#"Indicator" = text, #"Respondents" = Int64.Type, #"Base" = Int64.Type, #"Type" = text],
+						{
+						{"Don't know the price", 84, 100, "Barrier"},
+						{"No felt need today", 82, 100, "Barrier"},
+						{"Don't know how to book", 78, 100, "Barrier"},
+						{"Time-constrained", 34, 100, "Barrier"},
+						{"Felt prices high", 28, 100, "Barrier"},
+						{"Socially uncomfortable", 20, 100, "Barrier"},
+						{"Mentioned distance", 7, 100, "Barrier"},
+						{"Willing on doctor's advice", 70, 100, "Enabler"}
+						}
+				)
+
+	annotation PBI_ResultType = Table
+

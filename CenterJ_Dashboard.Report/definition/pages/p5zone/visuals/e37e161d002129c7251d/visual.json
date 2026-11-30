@@ -1,0 +1,310 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "e37e161d002129c7251d",
+  "position": {
+    "x": 24.567118041938684,
+    "y": 413.86145009112096,
+    "z": 4000,
+    "height": 274.01785508316226,
+    "width": 822.05356524948684,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Zone"
+                    }
+                  },
+                  "Property": "Zone"
+                }
+              },
+              "queryRef": "Dim_Zone.Zone",
+              "nativeQueryRef": "Zone"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Weekday Clients"
+                }
+              },
+              "queryRef": "_Measures.Weekday Clients",
+              "nativeQueryRef": "Weekday Clients",
+              "displayName": "Weekday"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Weekday Share"
+                }
+              },
+              "queryRef": "_Measures.Weekday Share",
+              "nativeQueryRef": "Weekday Share",
+              "displayName": "Wkday %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Saturday Clients"
+                }
+              },
+              "queryRef": "_Measures.Saturday Clients",
+              "nativeQueryRef": "Saturday Clients",
+              "displayName": "Saturday"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Saturday Share"
+                }
+              },
+              "queryRef": "_Measures.Saturday Share",
+              "nativeQueryRef": "Saturday Share",
+              "displayName": "Sat %"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Zone"
+                    }
+                  },
+                  "Property": "PromoMaterial"
+                }
+              },
+              "queryRef": "Dim_Zone.PromoMaterial",
+              "nativeQueryRef": "PromoMaterial",
+              "displayName": "Material"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Allied Touchpoints"
+                }
+              },
+              "queryRef": "_Measures.Allied Touchpoints",
+              "nativeQueryRef": "Allied Touchpoints",
+              "displayName": "Touchpoints"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Zone"
+                    }
+                  },
+                  "Property": "Status"
+                }
+              },
+              "queryRef": "Dim_Zone.Status",
+              "nativeQueryRef": "Status"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Dim_Zone"
+                  }
+                },
+                "Property": "Zone"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'High footfall, low visibility: W6 and W3 need allied-therapy material'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "74f4ffa03bfe85cd0e5e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim_Zone"
+              }
+            },
+            "Property": "Zone"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "4d28e9cf31b01eb918f2",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim_Zone"
+              }
+            },
+            "Property": "Area"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "b583a91165a831b81868",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Weekday Clients"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "d723cd9d0b63a30e84a3",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Weekday Share"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "4941cc7f35816d254861",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Saturday Clients"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "70d0bc584a00194f3b11",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Saturday Share"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "142b767c41294c6166e3",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim_Zone"
+              }
+            },
+            "Property": "PromoMaterial"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "e3ac4a04d6d3010311e4",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Allied Touchpoints"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "57beee47137cbb6d87e7",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim_Zone"
+              }
+            },
+            "Property": "Status"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

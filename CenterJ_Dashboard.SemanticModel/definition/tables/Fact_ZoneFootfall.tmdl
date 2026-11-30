@@ -1,0 +1,64 @@
+table Fact_ZoneFootfall
+	lineageTag: 72899f3f-75d9-0508-3f39-d21071ddce34
+
+	column Zone
+		dataType: string
+		lineageTag: 6bff846d-7a70-75e1-ad8c-d10099e6a89c
+		summarizeBy: none
+		sourceColumn: Zone
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 22314d67-b3ff-e874-a83c-ff4a92e7625f
+		summarizeBy: none
+		sourceColumn: DayOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayType
+		dataType: string
+		lineageTag: a6871bee-cdd9-eae2-7234-54451598b4e8
+		summarizeBy: none
+		sourceColumn: DayType
+		sortByColumn: DayOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column UniqueClients
+		dataType: int64
+		formatString: 0
+		lineageTag: d5ded0c2-0428-0c7e-e8c2-0c1ef30f6545
+		summarizeBy: sum
+		sourceColumn: UniqueClients
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_ZoneFootfall = m
+		mode: import
+		source =
+				#table(
+						type table [#"Zone" = text, #"DayOrder" = Int64.Type, #"DayType" = text, #"UniqueClients" = Int64.Type],
+						{
+						{"W1", 1, "Weekday", 3},
+						{"W2", 1, "Weekday", 4},
+						{"W3", 1, "Weekday", 6},
+						{"W4", 1, "Weekday", 1},
+						{"W5", 1, "Weekday", 6},
+						{"W6", 1, "Weekday", 8},
+						{"W7", 1, "Weekday", 2},
+						{"W1", 2, "Saturday", 5},
+						{"W2", 2, "Saturday", 11},
+						{"W3", 2, "Saturday", 11},
+						{"W4", 2, "Saturday", 4},
+						{"W5", 2, "Saturday", 13},
+						{"W6", 2, "Saturday", 11},
+						{"W7", 2, "Saturday", 4}
+						}
+				)
+
+	annotation PBI_ResultType = Table
+

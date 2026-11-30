@@ -1,0 +1,46 @@
+table Fact_CaptureScenario
+	lineageTag: 2c32c11b-b11e-dc46-995d-c174ff1cc50f
+
+	column ScenarioOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ca74836d-68b2-526f-26ed-e8a84332dca3
+		summarizeBy: none
+		sourceColumn: ScenarioOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column Scenario
+		dataType: string
+		lineageTag: 7291f673-fbd1-899a-64e4-f09def0800fd
+		summarizeBy: none
+		sourceColumn: Scenario
+		sortByColumn: ScenarioOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column Conversions
+		dataType: int64
+		formatString: 0
+		lineageTag: 0aa68f1f-5e34-e901-e3c3-596097949f76
+		summarizeBy: sum
+		sourceColumn: Conversions
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_CaptureScenario = m
+		mode: import
+		source =
+				#table(
+						type table [#"ScenarioOrder" = Int64.Type, #"Scenario" = text, #"Conversions" = Int64.Type],
+						{
+						{1, "Today 0.43%", 18},
+						{2, "0.67%", 28},
+						{3, "0.79%", 33},
+						{4, "1.00%", 42}
+						}
+				)
+
+	annotation PBI_ResultType = Table
+

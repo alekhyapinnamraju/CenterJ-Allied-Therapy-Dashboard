@@ -1,0 +1,73 @@
+table Fact_SurveyFunnel
+	lineageTag: 195fd3eb-222c-b460-cfa2-96301ec4a184
+
+	column StageOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b4afca9b-23a4-daee-1260-8d7e829e3e33
+		summarizeBy: none
+		sourceColumn: StageOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column Stage
+		dataType: string
+		lineageTag: d124d017-071e-41a2-9ef6-84c84d1be997
+		summarizeBy: none
+		sourceColumn: Stage
+		sortByColumn: StageOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column AIDA
+		dataType: string
+		lineageTag: e2e45ea5-639b-7d50-7fd5-b35229dcc90f
+		summarizeBy: none
+		sourceColumn: AIDA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Clients
+		dataType: int64
+		formatString: 0
+		lineageTag: 18d2d983-033b-fab2-552c-2561b74bfc33
+		summarizeBy: sum
+		sourceColumn: Clients
+
+		annotation SummarizationSetBy = Automatic
+
+	column Denominator
+		dataType: int64
+		formatString: 0
+		lineageTag: 6b6e401a-9089-1439-dbc3-bd9f59ea4ac2
+		summarizeBy: sum
+		sourceColumn: Denominator
+
+		annotation SummarizationSetBy = Automatic
+
+	column DenominatorLabel
+		dataType: string
+		lineageTag: 8c4222ef-245e-49a9-4944-1511c1b04816
+		summarizeBy: none
+		sourceColumn: DenominatorLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_SurveyFunnel = m
+		mode: import
+		source =
+				#table(
+						type table [#"StageOrder" = Int64.Type, #"Stage" = text, #"AIDA" = text, #"Clients" = Int64.Type, #"Denominator" = Int64.Type, #"DenominatorLabel" = text],
+						{
+						{1, "1 Surveyed", "Base", 100, 100, "All respondents"},
+						{2, "2 Aware of an allied therapy", "Attention", 83, 100, "All respondents"},
+						{3, "3 Know Center J offers them", "Attention", 23, 83, "Aware of a therapy"},
+						{4, "4 Interested after briefing", "Interest", 24, 83, "Aware of a therapy"},
+						{5, "5 Made an enquiry", "Action", 4, 24, "Interested after briefing"},
+						{6, "6 Spoke with a therapist", "Action", 2, 4, "Made an enquiry"}
+						}
+				)
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,62 @@
+table Dim_Zone
+	lineageTag: 5e5b7b9a-d4a2-9830-0698-25a5e3cc3c21
+
+	column Zone
+		dataType: string
+		lineageTag: cac6cd46-594e-b084-e90f-5547a134d132
+		summarizeBy: none
+		sourceColumn: Zone
+
+		annotation SummarizationSetBy = Automatic
+
+	column Area
+		dataType: string
+		lineageTag: 4bc46665-f8a0-fdb4-2a73-71e5313b9c98
+		summarizeBy: none
+		sourceColumn: Area
+
+		annotation SummarizationSetBy = Automatic
+
+	column PromoMaterial
+		dataType: string
+		lineageTag: ff80c6f4-2039-0c8b-9405-8b5f838f185e
+		summarizeBy: none
+		sourceColumn: PromoMaterial
+
+		annotation SummarizationSetBy = Automatic
+
+	column AlliedPromoTouchpoints
+		dataType: int64
+		formatString: 0
+		lineageTag: dc5f01bf-8d50-bf3d-89dc-39b143bbdfe5
+		summarizeBy: sum
+		sourceColumn: AlliedPromoTouchpoints
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: 73c065b8-67cd-06df-8128-a7ba0b443c84
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Zone = m
+		mode: import
+		source =
+				#table(
+						type table [#"Zone" = text, #"Area" = text, #"PromoMaterial" = text, #"AlliedPromoTouchpoints" = Int64.Type, #"Status" = text],
+						{
+						{"W1", "Entrance & reception", "Reception desk only", 0, "-"},
+						{"W2", "Beside reception", "Video display stand", 1, "OK"},
+						{"W3", "Left corridor", "3 posters (educational)", 0, "Gap"},
+						{"W4", "Top corridor", "Brochure rack", 1, "Misplaced"},
+						{"W5", "Right side", "Brochure holder", 1, "OK"},
+						{"W6", "Central", "5 posters (educational)", 0, "Gap"},
+						{"W7", "Seating area", "Wall TV (1/3 screen used) + standee (faces away)", 2, "Under-used"}
+						}
+				)
+
+	annotation PBI_ResultType = Table
+

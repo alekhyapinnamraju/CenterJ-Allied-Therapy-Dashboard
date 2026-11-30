@@ -1,0 +1,53 @@
+table Fact_BriefingChange
+	lineageTag: dba8af04-5fff-6571-b496-828f967eb336
+
+	column Group
+		dataType: string
+		lineageTag: 9408a823-e429-85b0-3aa1-a263869d0d6b
+		summarizeBy: none
+		sourceColumn: Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column Respondents
+		dataType: int64
+		formatString: 0
+		lineageTag: 87d090d5-640d-6302-ebf2-443bee25fe5e
+		summarizeBy: sum
+		sourceColumn: Respondents
+
+		annotation SummarizationSetBy = Automatic
+
+	column InterestedBefore
+		dataType: int64
+		formatString: 0
+		lineageTag: 746c7f26-cff4-26b6-57e2-56f0c279ff36
+		summarizeBy: sum
+		sourceColumn: InterestedBefore
+
+		annotation SummarizationSetBy = Automatic
+
+	column InterestedAfter
+		dataType: int64
+		formatString: 0
+		lineageTag: 1c7074a8-3e00-fa79-7640-bc8414949d3e
+		summarizeBy: sum
+		sourceColumn: InterestedAfter
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_BriefingChange = m
+		mode: import
+		source =
+				#table(
+						type table [#"Group" = text, #"Respondents" = Int64.Type, #"InterestedBefore" = Int64.Type, #"InterestedAfter" = Int64.Type],
+						{
+						{"Retained interest", 17, 1, 1},
+						{"Newly interested", 7, 0, 1},
+						{"Lost interest", 0, 1, 0},
+						{"Never interested", 76, 0, 0}
+						}
+				)
+
+	annotation PBI_ResultType = Table
+

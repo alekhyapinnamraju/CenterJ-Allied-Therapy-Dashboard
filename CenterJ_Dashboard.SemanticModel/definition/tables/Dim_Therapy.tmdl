@@ -1,0 +1,39 @@
+table Dim_Therapy
+	lineageTag: 40ef21a6-1fc1-92bd-769b-939b8790d1f9
+
+	column Therapy
+		dataType: string
+		lineageTag: 930ed586-3136-06ba-5280-c787aafc2e35
+		summarizeBy: none
+		sourceColumn: Therapy
+
+		annotation SummarizationSetBy = Automatic
+
+	column HasAwarenessData
+		dataType: string
+		lineageTag: f7687bf4-b957-c912-9e00-7ba3f2f85492
+		summarizeBy: none
+		sourceColumn: HasAwarenessData
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Therapy = m
+		mode: import
+		source =
+				#table(
+						type table [#"Therapy" = text, #"HasAwarenessData" = text],
+						{
+						{"Physiotherapy", "Yes"},
+						{"Acupuncture", "Yes"},
+						{"Psychological", "Yes"},
+						{"Yoga & chakra", "Yes"},
+						{"Homoeopathy", "Yes"},
+						{"Art therapy", "No"},
+						{"Bowen", "No"},
+						{"Dance movement", "No"},
+						{"Bach flower", "No"}
+						}
+				)
+
+	annotation PBI_ResultType = Table
+

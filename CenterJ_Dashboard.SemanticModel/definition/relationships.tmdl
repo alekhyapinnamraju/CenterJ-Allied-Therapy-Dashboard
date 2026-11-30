@@ -1,0 +1,16 @@
+relationship 30afbed4-9c25-ac6f-d30e-6484ad886f5a
+	fromColumn: Fact_TherapySelections.Therapy
+	toColumn: Dim_Therapy.Therapy
+
+relationship f64c0113-dd68-da2c-68fa-6bd0167fa3a3
+	fromColumn: Fact_TherapyAwarenessByAge.Therapy
+	toColumn: Dim_Therapy.Therapy
+
+relationship 710be0ae-ce8b-6532-db86-3af0f8c8e379
+	fromColumn: Fact_TherapyAwarenessByAge.AgeBand
+	toColumn: Dim_AgeBand.AgeBand
+
+relationship abef40f9-95cf-fd8c-01e2-b7046fc989d6
+	fromColumn: Fact_ZoneFootfall.Zone
+	toColumn: Dim_Zone.Zone
+

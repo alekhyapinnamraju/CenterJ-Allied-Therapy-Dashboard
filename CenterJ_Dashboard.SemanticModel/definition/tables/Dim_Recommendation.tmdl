@@ -1,0 +1,60 @@
+table Dim_Recommendation
+	lineageTag: 8d12efa2-f2c5-7804-324c-a27f0d73bc6c
+
+	column Priority
+		dataType: int64
+		formatString: 0
+		lineageTag: 08f01612-5378-71b5-b5d4-dde9ce123eae
+		summarizeBy: none
+		sourceColumn: Priority
+
+		annotation SummarizationSetBy = Automatic
+
+	column Action
+		dataType: string
+		lineageTag: 2cbf7835-42ec-dd16-70cf-78c698016b1e
+		summarizeBy: none
+		sourceColumn: Action
+
+		annotation SummarizationSetBy = Automatic
+
+	column Problem
+		dataType: string
+		lineageTag: 2f608371-281c-562e-68e9-75ddb87119e1
+		summarizeBy: none
+		sourceColumn: Problem
+
+		annotation SummarizationSetBy = Automatic
+
+	column KPI
+		dataType: string
+		lineageTag: 336bbd9d-22c9-8bb4-2737-ccb52c9e17b0
+		summarizeBy: none
+		sourceColumn: KPI
+
+		annotation SummarizationSetBy = Automatic
+
+	column Horizon
+		dataType: string
+		lineageTag: 4e66f7b9-eb9f-7e8d-7b65-fbb98141d31f
+		summarizeBy: none
+		sourceColumn: Horizon
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Recommendation = m
+		mode: import
+		source =
+				#table(
+						type table [#"Priority" = Int64.Type, #"Action" = text, #"Problem" = text, #"KPI" = text, #"Horizon" = text],
+						{
+						{1, "Service guide with booking steps and price at reception and report handover", "78% can't book; 84% don't know the price", "Enquiries per 100 package clients", "0-30 days"},
+						{2, "Standard briefing with an on-the-spot booking route", "Interest 17 to 24 (p = 0.016), but only 4 enquiries", "Enquiry rate after briefing (17% today)", "0-30 days"},
+						{3, "Move promotional assets to where clients wait (W6, W3, W2)", "57% of weekday footfall sees no allied material", "Footfall-weighted touchpoints", "0-30 days"},
+						{4, "Doctor-led referral prompt at health-check review", "70% would act on a doctor's advice; staff cited only 2 times", "Referral completion rate", "1-12 months"},
+						{5, "Track source, enquiry, booking and completion", "Bookings can't be linked to referrals or the survey", "Package-to-therapy rate vs 0.43%", "1-12 months"}
+						}
+				)
+
+	annotation PBI_ResultType = Table
+

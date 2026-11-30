@@ -1,0 +1,216 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "810e5a2d7f494694893c",
+  "position": {
+    "x": 24,
+    "y": 80,
+    "z": 1000,
+    "height": 96,
+    "width": 1232,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Organic demand (est.)"
+                }
+              },
+              "queryRef": "_Measures.Organic demand (est.)",
+              "nativeQueryRef": "Organic demand (est.)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Interested after briefing (est.)"
+                }
+              },
+              "queryRef": "_Measures.Interested after briefing (est.)",
+              "nativeQueryRef": "Interested after briefing (est.)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Converted"
+                }
+              },
+              "queryRef": "_Measures.Converted",
+              "nativeQueryRef": "Converted"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Untapped demand (est.)"
+                }
+              },
+              "queryRef": "_Measures.Untapped demand (est.)",
+              "nativeQueryRef": "Untapped demand (est.)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Capture rate"
+                }
+              },
+              "queryRef": "_Measures.Capture rate",
+              "nativeQueryRef": "Capture rate"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "26D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "label": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "13e664dca23420c4b33d",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Organic demand (est.)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "cbdc13ae9c02036dbb8b",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Interested after briefing (est.)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "1019f1696fae4b677cdb",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Converted"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "31e1b7e0efc2df9d4d0b",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Untapped demand (est.)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "ed3765898b8fab104864",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Capture rate"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}
