@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "308b4c60d03d9f33fa4c",
   "position": {
-    "x": 24.567118041938684,
-    "y": 83.150245680407863,
+    "x": 510,
+    "y": 83,
     "z": 2000,
-    "height": 300.47475143601929,
-    "width": 973.23583012295558,
+    "height": 300,
+    "width": 746,
     "tabOrder": 2000
   },
   "visual": {
@@ -203,7 +203,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Saturday footfall is about double the weekday count (59 vs 30 unique clients)'"
+                  "Value": "'W6 is busiest on weekdays; Saturday footfall doubles (59 vs 30), led by W5, W2 and W3'"
                 }
               }
             }
